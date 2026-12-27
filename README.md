@@ -4,8 +4,11 @@ Renderer-neutral TypeScript types, JSON Schema, validation, migration plumbing,
 canonical serialization, fixtures, and a downstream conformance runner for
 single-level tile-based isometric room games.
 
-> The current package version is `1.0.0-rc.1`. Install the release candidate
-> with `npm install iso-room-schema@1.0.0-rc.1` after it is published.
+Install the release candidate from npm:
+
+```sh
+npm install iso-room-schema@1.0.0-rc.1
+```
 
 ```ts
 import {
@@ -26,6 +29,10 @@ Floors are connected four-neighbor tile regions. Walls occupy tile edges and ope
 reference walls. Entities carry their logical footprint, quarter-turn rotation,
 elevation, collision flag, asset reference, and room. Renderer details belong only
 under reverse-DNS-like extension keys such as `pixi.iso-room` and `three.iso-room`.
+
+Zones group floor tiles. Engines should not route through a zone that has
+`accessible: false` or is listed in `navigation.blockedZoneIds`. Validation does not
+consider zones when it checks that the floor is connected and spawn points are walkable.
 
 Package exports expose the schema at `iso-room-schema/schema` and fixtures through
 `iso-room-schema/fixtures/valid/basic-room.json`, so consumers never need repository
